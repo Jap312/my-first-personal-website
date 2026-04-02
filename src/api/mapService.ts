@@ -1,33 +1,72 @@
 import axios from 'axios';
 import { Restaurant } from '@/store/useAppStore';
 
-const AMAP_KEY = import.meta.env.VITE_AMAP_WEB_KEY || import.meta.env.VITE_AMAP_KEY || '';
+const AMAP_KEY = import.meta.env.VITE_AMAP_WEB_KEY || import.meta.env.VITE_AMAP_KEY || '0ce0b05df8fe11ac8cfac8b6bcc53157';
 
-export const searchRestaurants = async (lat: number, lng: number, keyword: string = '餐厅|美食', radius: number = 500): Promise<Restaurant[]> => {
+export const searchRestaurants = async (lat: number, lng: number, keyword: string = '餐厅|美食', radius: number = 2000): Promise<Restaurant[]> => {
   if (!AMAP_KEY) {
-    // Return mock data if no key is provided
+    // Return rich mock data if no valid key is provided
     return new Promise((resolve) => {
       setTimeout(() => {
-        resolve([
+        const mockRestaurants = [
           {
             id: '1',
-            name: keyword.includes('奶茶') ? '一点点' : keyword.includes('甜品') ? '满记甜品' : '老北京炸酱面',
+            name: keyword.includes('奶茶') ? '一点点 (大学城店)' : keyword.includes('甜品') ? '满记甜品' : '老北京炸酱面',
             location: { lat: lat + 0.001, lng: lng + 0.001 },
             rating: 4.5,
-            address: '朝阳区某某路1号',
+            address: '附近美食街 1 号',
             distance: 120,
             type: keyword.includes('奶茶') ? '奶茶店' : keyword.includes('甜品') ? '甜品店' : '中餐厅'
           },
           {
             id: '2',
-            name: keyword.includes('奶茶') ? '喜茶' : keyword.includes('甜品') ? '好利来' : '四川火锅',
+            name: keyword.includes('奶茶') ? '喜茶 (万达广场店)' : keyword.includes('甜品') ? '好利来' : '海底捞火锅',
             location: { lat: lat - 0.002, lng: lng + 0.001 },
             rating: 4.8,
-            address: '朝阳区某某路2号',
+            address: '附近美食街 2 号',
             distance: 250,
             type: keyword.includes('奶茶') ? '饮品' : keyword.includes('甜品') ? '蛋糕店' : '火锅'
+          },
+          {
+            id: '3',
+            name: keyword.includes('奶茶') ? '霸王茶姬' : keyword.includes('烧烤') ? '木屋烧烤' : '麦当劳',
+            location: { lat: lat + 0.003, lng: lng - 0.002 },
+            rating: 4.3,
+            address: '附近商场 1 楼',
+            distance: 380,
+            type: keyword.includes('奶茶') ? '饮品' : keyword.includes('烧烤') ? '烧烤' : '快餐'
+          },
+          {
+            id: '4',
+            name: keyword.includes('面') ? '兰州拉面' : keyword.includes('日料') ? '居酒屋' : '肯德基',
+            location: { lat: lat - 0.001, lng: lng - 0.003 },
+            rating: 4.1,
+            address: '附近街角',
+            distance: 150,
+            type: keyword.includes('面') ? '面馆' : keyword.includes('日料') ? '日本菜' : '快餐'
+          },
+          {
+            id: '5',
+            name: keyword.includes('咖啡') ? '瑞幸咖啡' : keyword.includes('湘菜') ? '麻辣香锅' : '必胜客',
+            location: { lat: lat + 0.005, lng: lng + 0.004 },
+            rating: 4.6,
+            address: '步行街 3 号',
+            distance: 500,
+            type: keyword.includes('咖啡') ? '咖啡厅' : keyword.includes('湘菜') ? '湘菜' : '快餐'
+          },
+          {
+            id: '6',
+            name: keyword.includes('川菜') ? '老码头川菜' : keyword.includes('粤菜') ? '广州酒家' : '特色小吃店',
+            location: { lat: lat - 0.004, lng: lng - 0.005 },
+            rating: 4.7,
+            address: '小吃巷 8 号',
+            distance: 620,
+            type: keyword.includes('川菜') ? '川菜' : keyword.includes('粤菜') ? '粤菜' : '小吃'
           }
-        ]);
+        ];
+        
+        // 随机打乱并返回一部分，制造每次搜索都不一样的感觉
+        resolve(mockRestaurants.sort(() => 0.5 - Math.random()).slice(0, 4 + Math.floor(Math.random() * 3)));
       }, 500);
     });
   }
